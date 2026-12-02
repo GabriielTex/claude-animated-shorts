@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0, ".")
 from synth import *
-E = Ep("ep3", 1892); wf, L, Le = E.wf, E.L, E.Le
+E = Ep("ep3", 1858); wf, L, Le = E.wf, E.L, E.Le
 def wl(l, w, n=0):
     hits = [x for x in E.words if x["line"] == l and re.sub(r"[^\w-]", "", x["w"]).lower() == w]; return round(hits[n]["s"] * 30)
 K = dict(crime=wf("Crime"), e0=wl(0, "e"), gavel1=Le(0) + 3, test=wf("Testemunha"), corrente=wl(2, "corrente"), mas=wl(3, "mas"),
@@ -24,7 +24,7 @@ theme(E, fr(L(8)), fr(L(9)), chords=("F", "C", "Dm", "A"), cut=1200)
 timp(E, F("culpado"), 1.0, 45); pad(E, CH["Dm"] + [38], F("culpado"), 2.6, 0.14, 1500)
 pad(E, CH["F"], F("uma9"), 2.4, 0.08, 1500)
 for i, m in enumerate([65, 69, 72, 74]): piano(E, m, F("uma9") + i * 0.5, 2.5, 0.09)
-drone(E, F("e9") - 0.5, fr(1892) - F("e9") + 0.5, 0.14)
+drone(E, F("e9") - 0.5, fr(1858) - F("e9") + 0.5, 0.14)
 timp(E, F("olho"), 0.9, 42); pad(E, [38, 50, 53, 56], F("olho"), 2.0, 0.12, 700)
 # sfx
 for a, b in [(0, L(2)), (L(5), L(6)), (K["fiacao"] - 6, L(7)), (L(8), K["ela8"] - 3), (L(9), K["uma9"] - 3)]: rain(E, fr(a), fr(b))

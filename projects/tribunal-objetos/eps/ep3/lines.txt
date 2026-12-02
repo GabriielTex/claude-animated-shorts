@@ -4,7 +4,7 @@ Ela é a resistência. A corrente passa por ela, ela esquenta, e esquenta a sua 
 Muitos manuais avisam: mude a temperatura só com o registro fechado. Mas você gira com a água correndo.
 Um estalo aqui, outro ali. Até que um dia, a água saiu gelada. Ela arrebentou.|0.6
 E aí veio o crime maior: em vez de trocar, você emendou.
-Emendada, ela fica mais curta. Mais curta, passa mais corrente. Esquenta demais, derrete o plástico e pode queimar a fiação.
+Emendada, ela fica mais curta, e por isso passa mais corrente. Esquenta demais, derrete o plástico e pode queimar a fiação.
 É como dar um nó numa corda arrebentada e pendurar um piano nela.|0.4
 O manual manda: queimou, troca pela resistência de reposição. Ela custa menos que uma pizza.
 Veredito: culpado. A emendada vai pro lixo. Uma nova já foi instalada. E ela está de olho em você.
