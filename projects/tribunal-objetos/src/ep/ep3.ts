@@ -62,8 +62,8 @@ const camAt = (f: number, s: Shot): Cam => {
     case "melt": return creep(f, s, C(u([1.3, 4.3, 2.4]), u([0, 3.45, 0]), 40, 3), C(u([1.1, 4.1, 2.0]), u([0, 3.45, 0]), 36, 5));
     case "new": return creep(f, s, C(u([0.4, 4.9, 2.0]), u([0, 3.62, 0]), 36, 0), C(u([0.3, 4.7, 1.7]), u([0, 3.62, 0]), 32, 0));
     case "manual": return creep(f, s, C(v([0.2, 3.0, 3.2]), v([0, 3.0, 0]), 40, -2), C(v([0.1, 3.0, 2.7]), v([0, 3.0, 0]), 38, -3));
-    case "piano": return creep(f, s, C(v([2.6, 2.6, -36.5]), v([0, 3.2, -40]), 46, 2), C(v([2.3, 2.4, -37.0]), v([0, 3.0, -40]), 44, 3));
-    case "scale": return creep(f, s, C(v([0, 3.0, -76.6]), v([0, 3.0, -80]), 40, 1), C(v([0, 3.0, -77.1]), v([0, 3.0, -80]), 37, 2));
+    case "piano": return creep(f, s, C(v([2.4, 2.2, -35.2]), v([0, 2.6, -40]), 48, 2), C(v([2.2, 2.0, -35.6]), v([0, 2.4, -40]), 46, 3));
+    case "scale": return creep(f, s, C(v([0, 2.7, -70.6]), v([0, 2.7, -80]), 40, 1), C(v([0, 2.7, -71.2]), v([0, 2.7, -80]), 38, 2));
     default: return creep(f, s, C(v([0, 1.0, -116.6]), v([0, 0.95, -120]), 34, 0), C(v([0, 0.98, -117.6]), v([0, 0.95, -120]), 28, 0));
   }
 };
@@ -245,13 +245,13 @@ class World implements EpWorld {
     this.manual = new Board(v, 2.0, 2.67, () => manualTex()); this.manual.show("m"); this.manual.mesh.position.set(0, 3, 0); this.manual.mesh.rotation.z = 0.03;
     { const sp = new THREE.SpotLight("#ffe2c0", 40, 10, 0.4, 0.6, 1.5); sp.position.set(0, 6.5, 3); sp.target.position.set(0, 3, 0); v.add(sp, sp.target); }
     // rope + piano
-    const bdP = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.MeshBasicMaterial({ map: backdropTex("bdP", "#2c2420", "#070505") })); bdP.position.set(0, 4, -48); v.add(bdP);
+    const bdP = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.MeshBasicMaterial({ map: backdropTex("bdP", "#5a4636", "#0c0908") })); bdP.position.set(0, 4, -48); v.add(bdP);
     plane(v, 20, 14, lam({ color: "#2a2523" }), [0, 0, -40], [-Math.PI / 2, 0, 0]);
     const rope = lam({ color: "#c8a46a" });
     this.ropeTop = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), rope); v.add(this.ropeTop);
     this.ropeBot = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), rope); v.add(this.ropeBot);
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.08, 0.03, 48, 8), rope); (this as unknown as { pknot: THREE.Mesh }).pknot = knot; v.add(knot);
-    const black = lam({ color: "#141418" });
+    const black = lam({ color: "#4a3328" });
     box(this.piano, [1.8, 1.1, 0.8], [0, 0.55, 0], black);
     box(this.piano, [1.7, 0.08, 0.3], [0, 0.75, 0.48], lam({ color: "#f2efe6" }));
     for (let i = 0; i < 10; i++) box(this.piano, [0.06, 0.05, 0.18], [-0.75 + i * 0.17, 0.8, 0.42], black, false);
@@ -259,7 +259,7 @@ class World implements EpWorld {
     for (const x of [-0.8, 0.8]) box(this.piano, [0.12, 0.3, 0.12], [x, -0.15, 0.2], black);
     v.add(this.piano);
     this.dustP = new Motes(v, 160, "#cbb89a", 0.06, 1.2, false, 0.8);
-    { const sp = new THREE.SpotLight("#ffd6b0", 70, 14, 0.45, 0.6, 1.4); sp.position.set(1.5, 9, -37); sp.target.position.set(0, 2.5, -40); sp.castShadow = true; v.add(sp, sp.target); }
+    { const sp = new THREE.SpotLight("#ffd6b0", 120, 16, 0.5, 0.6, 1.4); sp.position.set(2.5, 8, -35); sp.target.position.set(0, 2.0, -40); sp.castShadow = true; v.add(sp, sp.target); }
     // scale + finale
     this.scale = new Board(v, 3.2, 2.88, () => scaleTex(), false, true); this.scale.show("s"); this.scale.mesh.position.set(0, 3, -80);
     const bdS = new THREE.Mesh(new THREE.PlaneGeometry(30, 20), new THREE.MeshBasicMaterial({ map: backdropTex("bdS3", "#3a2f20", "#070505") })); bdS.position.set(0, 3, -84); v.add(bdS);
@@ -368,7 +368,7 @@ class World implements EpWorld {
   poseVoid(f: number, s: Shot, cp: THREE.Vector3) {
     // piano hanging on a knotted rope; it drops on "nela"
     const fall = Math.max(0, (f - K.nela - 2) / 30), drop = Math.min(4.9 * fall * fall, 3.5);
-    const knotY = 5.6, pianoTop = 3.1 - drop;
+    const knotY = 4.35, pianoTop = 3.1 - drop;
     const rT = this.ropeTop, rB = this.ropeBot, kn = (this as unknown as { pknot: THREE.Mesh }).pknot;
     rT.scale.y = 9 - knotY; rT.position.set(0, (9 + knotY) / 2, -40);
     const kY = knotY - (drop > 0 ? drop : 0);
