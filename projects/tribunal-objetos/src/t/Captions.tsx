@@ -1,7 +1,7 @@
 // Karaoke captions: chunks of up to 3 words, the word being spoken lights up yellow and pops.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import WORDS from "./words.json";
+import WORDS from "./words_edge.json";
 
 type Wd = { w: string; s: number; e: number; line: number };
 const words = WORDS as Wd[];

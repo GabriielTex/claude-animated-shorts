@@ -1,6 +1,14 @@
 // Timeline (30 fps, frames timed to words.json), shots, cameras, lens blur.
 export const FPS = 30;
-export const TOTAL = 1892;
+export const TOTAL = 1892; // timeline length of the original (Kokoro) cut; all frames below are on this timeline
+import WARP from "./warp.json";
+/** narration v2 (edge-tts pt-BR-AntonioNeural): output frames are warped onto the original timeline word by word */
+export const OUT_TOTAL = Math.round((WARP as number[][])[WARP.length - 1][1] * 30);
+export const warpF = (fNew: number) => {
+  const t = fNew / 30, A = WARP as number[][];
+  for (let i = 1; i < A.length; i++) if (t <= A[i][1]) { const [o0, n0] = A[i - 1], [o1, n1] = A[i]; return 30 * (o0 + ((o1 - o0) * (t - n0)) / Math.max(n1 - n0, 1e-6)); }
+  return TOTAL - 1;
+};
 export type V3 = [number, number, number];
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -38,7 +46,7 @@ export const W = {
 export const KICKS: [number, number][] = [[W.gavel1, 1], [W.grita, 0.8], [W.ferro, 0.9], [W.stamp, 1], [W.culpado, 1], [W.rasga, 0.5]];
 export const kickAt = (f: number) => {
   let k = 0;
-  for (const [t, a] of KICKS) { const d = f - t; if (d >= 0 && d < 8) k += a * (d % 2 ? -1 : 1) * (1 - d / 8); }
+  for (const [t, a] of KICKS) { const d = f - t; if (d >= 0 && d < 8) k += a * (Math.floor(d) % 2 ? -1 : 1) * (1 - d / 8); }
   return k;
 };
 

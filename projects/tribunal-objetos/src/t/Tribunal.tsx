@@ -16,10 +16,10 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
 import { GradeEffect, GradeParams } from "./grade";
 import { World } from "./world";
-import { TOTAL, FLASHES } from "./story";
+import { TOTAL, FLASHES, OUT_TOTAL, warpF } from "./story";
 import { Captions } from "./Captions";
 
-export const TRIBUNAL_FRAMES = TOTAL;
+export const TRIBUNAL_FRAMES = OUT_TOTAL;
 const GRADE_DARK: GradeParams = {
   ky: [0, 0.075, 0.23, 0.53, 0.8, 0.935, 1],
   sat: [0.85, 1.0, 1.0],
@@ -38,7 +38,7 @@ const makeBloom = () => {
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const { camera, scene, gl } = useThree();
   const world = useMemo(() => new World(), []);
   const on = useMemo(toggles, []);
@@ -81,12 +81,12 @@ const useFonts = () => {
 };
 
 export const Tribunal: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const ok = useFonts();
   const noCaps = (getInputProps() as { caps?: boolean }).caps === false;
   if (!ok) return null;
   let flash = 0;
-  for (const a of FLASHES) if (f >= a && f < a + 4) flash = [0.9, 0.6, 0.35, 0.15][f - a];
+  for (const a of FLASHES) if (f >= a && f < a + 4) flash = [0.9, 0.6, 0.35, 0.15][Math.floor(f - a)];
   const fadeIn = Math.max(0, 1 - f / 8), fadeOut = Math.max(0, Math.min(1, (f - (TOTAL - 26)) / 22));
   return (
     <AbsoluteFill style={{ background: "#05060a" }}>
