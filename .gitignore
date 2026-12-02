@@ -1,0 +1,5 @@
+projects/tribunal-objetos/out/
+projects/tribunal-objetos/eps/*/lines/
+projects/tribunal-objetos/eps/*/*.wav
+node_modules/
+__pycache__/
